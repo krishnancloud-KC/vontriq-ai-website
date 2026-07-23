@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VontriQ AI — AI Voice Agents &amp; Business Automation Solutions</title>
+<meta name="description" content="VontriQ AI builds custom AI Voice Agents, AI Chatbots, and Business Automation Solutions for small and medium businesses on Google Cloud and Vertex AI Gemini." />
+
+<!-- ==================== FONTS ====================
+     Space Grotesk: display/headline face (structured, technical character)
+     Inter: body copy (neutral, highly legible)
+     JetBrains Mono: eyebrows, tags, tech-stack badges (engineering accent) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<!-- ==================== TAILWIND ==================== -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: { DEFAULT: '#2563EB', dark: '#1D4ED8', light: '#3B82F6' },
+          secondary: '#0F172A',
+          accent: '#06B6D4',
+          surface: '#F8FAFC',
+          border: '#E2E8F0',
+          muted: '#64748B',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+        maxWidth: { content: '1240px' },
+      }
+    }
+  }
+</script>
+
+<style>
+  /* ==================== DESIGN TOKENS ==================== */
+  :root{
+    --color-primary:#2563EB;
+    --color-primary-dark:#1D4ED8;
+    --color-secondary:#0F172A;
+    --color-accent:#06B6D4;
+    --color-surface:#F8FAFC;
+    --color-border:#E2E8F0;
+    --color-muted:#64748B;
+    --ease-out: cubic-bezier(.16,1,.3,1);
+  }
+
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Inter', sans-serif; color:var(--color-secondary); }
+  h1,h2,h3,h4,.font-display{ font-family:'Space Grotesk', sans-serif; }
+  .font-mono-tag{ font-family:'JetBrains Mono', monospace; letter-spacing:.08em; }
+
+  /* Respect reduced motion preference across every animation in this file */
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ==================== SIGNATURE ELEMENT ====================
+     A drawn waveform line — echo of the AI Voice Agent product and the
+     VontriQ mark itself. Used sparingly: hero backdrop + section dividers. */
+  .waveform-draw{
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: draw-waveform 2.6s var(--ease-out) forwards;
+  }
+  @keyframes draw-waveform{ to{ stroke-dashoffset:0; } }
+
+  .waveform-divider{ display:block; width:100%; height:32px; }
+
+  /* Reveal-on-scroll utility (JS toggles .is-visible) */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  /* Card hover lift — soft, not flashy */
+  .lift{ transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out), border-color .25s var(--ease-out); }
+  .lift:hover{ transform: translateY(-4px); box-shadow: 0 20px 40px -18px rgba(15,23,42,0.16); border-color: rgba(37,99,235,0.35); }
+
+  /* Focus visibility for accessibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* FAQ chevron rotation */
+  .faq-toggle[aria-expanded="true"] .faq-chevron{ transform: rotate(180deg); }
+  .faq-chevron{ transition: transform .3s var(--ease-out); }
+  .faq-panel{ display:grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease-out); }
+  .faq-panel > div{ overflow:hidden; }
+  .faq-toggle[aria-expanded="true"] + .faq-panel{ grid-template-rows: 1fr; }
+
+  /* Mobile menu slide */
+  #mobile-menu{ transition: max-height .35s var(--ease-out), opacity .3s var(--ease-out); }
+
+  /* Subtle dotted grid backdrop for hero (no gradients / no neon) */
+  .dot-grid{
+    background-image: radial-gradient(circle, rgba(15,23,42,0.10) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .tech-badge{ transition: border-color .2s ease, background-color .2s ease; }
+  .tech-badge:hover{ border-color: var(--color-primary); background-color: rgba(37,99,235,0.04); }
+</style>
+</head>
+
+<body class="bg-white text-secondary antialiased">
+
+<!-- Skip link for keyboard/screen-reader users -->
+<a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-secondary focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to main content</a>
+
+<!-- =========================================================
+     NAVIGATION
+========================================================== -->
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-border">
+  <nav class="max-w-content mx-auto px-5 md:px-8 h-18 flex items-center justify-between py-3" aria-label="Primary">
+
+    <!-- Logo mark: recreated waveform + speech-bubble Q, matching brand -->
+    <a href="#top" class="flex items-center gap-2.5 shrink-0" aria-label="VontriQ AI home">
+      <svg width="34" height="34" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M8 34 L14 34 L17 24 L21 42 L25 18 L29 40 L33 30 L37 34 L44 34"
+              stroke="#0F172A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M40 20a12 12 0 1 0 -3 15l6 4 -1.6-6.6A12 12 0 0 0 40 20Z" fill="none" stroke="#0F172A" stroke-width="3.2"/>
+      </svg>
+      <span class="font-display font-semibold text-lg tracking-tight">VontriQ<span class="text-accent"> AI</span></span>
+    </a>
+
+    <!-- Desktop nav links -->
+    <ul class="hidden lg:flex items-center gap-8 text-[15px] font-medium text-secondary/80">
+      <li><a href="#services" class="hover:text-primary transition-colors">Services</a></li>
+      <li><a href="#industries" class="hover:text-primary transition-colors">Industries</a></li>
+      <li><a href="#how-we-work" class="hover:text-primary transition-colors">How We Work</a></li>
+      <li><a href="#tech-stack" class="hover:text-primary transition-colors">Technology</a></li>
+      <li><a href="#why-us" class="hover:text-primary transition-colors">Why Us</a></li>
+      <li><a href="#faq" class="hover:text-primary transition-colors">FAQ</a></li>
+    </ul>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="#contact" class="text-[15px] font-medium text-secondary/80 hover:text-primary transition-colors">Contact Us</a>
+      <a href="#contact" class="inline-flex items-center rounded-lg bg-primary px-4 py-2.5 text-[15px] font-semibold text-white hover:bg-primary-dark transition-colors">Request a Demo</a>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <button id="menu-btn" class="lg:hidden p-2 -mr-2 rounded-lg hover:bg-surface" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg id="icon-open" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg id="icon-close" class="hidden" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu panel -->
+  <div id="mobile-menu" class="lg:hidden overflow-hidden max-h-0 opacity-0 border-t border-border">
+    <ul class="flex flex-col px-5 py-4 gap-1 text-base font-medium">
+      <li><a href="#services" class="block py-2.5 hover:text-primary">Services</a></li>
+      <li><a href="#industries" class="block py-2.5 hover:text-primary">Industries</a></li>
+      <li><a href="#how-we-work" class="block py-2.5 hover:text-primary">How We Work</a></li>
+      <li><a href="#tech-stack" class="block py-2.5 hover:text-primary">Technology</a></li>
+      <li><a href="#why-us" class="block py-2.5 hover:text-primary">Why Us</a></li>
+      <li><a href="#faq" class="block py-2.5 hover:text-primary">FAQ</a></li>
+      <li class="pt-2"><a href="#contact" class="block text-center rounded-lg border border-border py-2.5 font-semibold hover:border-primary">Contact Us</a></li>
+      <li><a href="#contact" class="block text-center rounded-lg bg-primary text-white py-2.5 font-semibold hover:bg-primary-dark">Request a Demo</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- =========================================================
+       1. HERO
+  ========================================================== -->
+  <section id="top" class="relative overflow-hidden dot-grid">
+    <div class="max-w-content mx-auto px-5 md:px-8 pt-16 md:pt-24 pb-20 md:pb-28 grid lg:grid-cols-2 gap-14 items-center">
+
+      <div>
+        <p class="font-mono-tag text-xs uppercase text-primary font-semibold mb-5">AI Voice Agents · Chatbots · Automation</p>
+        <h1 class="font-display text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-[3.2rem] font-semibold tracking-tight text-secondary">
+          AI Voice Agents &amp; Business Automation Solutions
+        </h1>
+        <p class="mt-6 text-lg text-muted leading-relaxed max-w-xl">
+          We build intelligent AI Voice Agents and AI Chatbots tailored for your business using Google Cloud and Generative AI.
+        </p>
+
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a href="#contact" class="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3.5 text-base font-semibold text-white hover:bg-primary-dark transition-colors shadow-sm shadow-primary/20">
+            Book a Demo
+          </a>
+          <a href="#contact" class="inline-flex items-center justify-center rounded-lg border border-border bg-white px-6 py-3.5 text-base font-semibold text-secondary hover:border-primary hover:text-primary transition-colors">
+            Contact Us
+          </a>
+        </div>
+
+        <p class="mt-8 text-sm text-muted font-mono-tag uppercase tracking-wide">Built on Google Cloud · Vertex AI Gemini · Cloud Run</p>
+      </div>
+
+      <!-- Signature visual: drawn waveform inside a rounded panel, echoing the brand mark -->
+      <div class="relative">
+        <div class="rounded-2xl border border-border bg-white shadow-xl shadow-secondary/5 p-8 md:p-10">
+          <svg viewBox="0 0 600 200" class="w-full h-auto" aria-hidden="true">
+            <path class="waveform-draw" d="M0 100 L40 100 L55 60 L75 150 L95 30 L115 170 L135 60 L155 130 L175 90 L195 110 L215 100 L600 100"
+                  fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="waveform-draw" style="animation-delay:.15s" d="M0 140 L60 140 L80 120 L110 160 L140 100 L170 150 L200 140 L600 140"
+                  fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+          </svg>
+          <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+            <div class="rounded-lg bg-surface py-4">
+              <p class="font-display text-xl font-semibold text-secondary">24/7</p>
+              <p class="text-xs text-muted mt-1">Agent availability</p>
+            </div>
+            <div class="rounded-lg bg-surface py-4">
+              <p class="font-display text-xl font-semibold text-secondary">Custom</p>
+              <p class="text-xs text-muted mt-1">Built per client</p>
+            </div>
+            <div class="rounded-lg bg-surface py-4">
+              <p class="font-display text-xl font-semibold text-secondary">Cloud</p>
+              <p class="text-xs text-muted mt-1">Native architecture</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. SERVICES
+  ========================================================== -->
+  <section id="services" class="bg-surface border-y border-border">
+    <div class="max-w-content mx-auto px-5 md:px-8 py-20 md:py-28">
+      <div class="max-w-2xl reveal">
+        <p class="font-mono-tag text-xs uppercase text-primary font-semibold">What we build</p>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight mt-3">Services</h2>
+        <p class="mt-4 text-muted text-lg">Every engagement is scoped and engineered around your workflows — nothing off-the-shelf.</p>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Service card template (repeated) -->
+        <article class="reveal lift rounded-2xl border border-border bg-white p-7">
+          <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.5a3 3 0 003-3v-6a3 3 0 10-6 0v6a3 3 0 003 3zM7 11v1.5a5 5 0 0010 0V11M12 19.5V22"/></svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mt-5">AI Voice Agents</h3>
+          <p class="mt-2.5 text-muted text-[15px] leading-relaxed">Natural-sounding voice agents that handle calls, bookings, and support conversations for your business, around the clock.</p>
+        </article>
+
+        <article class="reveal lift rounded-2xl border border-border bg-white p-7">
+          <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a8.5 8.5 0 01-12.3 7.6L4 21l1.4-4.7A8.5 8.5 0 1121 12z"/></svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mt-5">AI Chatbots</h3>
+          <p class="mt-2.5 text-muted text-[15px] leading-relaxed">Website and WhatsApp chatbots powered by Gemini, trained on your knowledge base to answer, qualify, and route customers.</p>
+        </article>
+
+        <article class="reveal lift rounded-2xl border border-border bg-white p-7">
+          <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h10M4 17h16M17 10l3 2-3 2"/></svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mt-5">Business Process Automation</h3>
+          <p class="mt-2.5 text-muted text-[15px] leading-relaxed">We automate repetitive operational workflows — lead routing, follow-ups, reporting — so your team focuses on higher-value work.</p>
+        </article>
+
+        <article class="reveal lift rounded-2xl border border-border bg-white p-7">
+          <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 19a4.5 4.5 0 01-1-8.9A5.5 5.5 0 0116 8a4 4 0 011 7.9M12 12v7m0-7l-2.5 2.5M12 12l2.5 2.5"/></svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mt-5">Cloud AI Deployment</h3>
+          <p class="mt-2.5 text-muted text-[15px] leading-relaxed">Solutions deployed on Google Cloud with Cloud Run and Terraform, so your AI systems scale securely as demand grows.</p>
+        </article>
+
+        <article class="reveal lift rounded-2xl border border-border bg-white p-7">
+          <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v4M15 3v4M4 8h16M6 8v11a2 2 0 002 2h8a2 2 0 002-2V8M10 13h4"/></svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mt-5">AI Integration</h3>
+          <p class="mt-2.5 text-muted text-[15px] leading-relaxed">We connect AI agents to your CRM, calendar, ERP, and internal tools through clean REST API integrations.</p>
+        </article>
+
+        <article class="reveal lift rounded-2xl border border-border bg-white p-7">
+          <div class="w-11 h-11 rounded-lg bg-primary/10 flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 2.5M21 12a9 9 0 11-9-9 9 9 0 019 9z"/></svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mt-5">Monitoring &amp; Support</h3>
+          <p class="mt-2.5 text-muted text-[15px] leading-relaxed">Ongoing monitoring, logging, and dedicated technical support keep your AI systems reliable after go-live.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divider waveform -->
+  <svg class="waveform-divider" viewBox="0 0 1200 32" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 16 L1200 16" stroke="#E2E8F0" stroke-width="1"/>
+  </svg>
+
+  <!-- =========================================================
+       3. INDUSTRIES WE SERVE
+  ========================================================== -->
+  <section id="industries" class="max-w-content mx-auto px-5 md:px-8 py-20 md:py-28">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono-tag text-xs uppercase text-primary font-semibold">Where we deliver</p>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight mt-3">Industries We Serve</h2>
+      <p class="mt-4 text-muted text-lg">We tailor every voice agent and automation to the language, workflows, and compliance needs of your industry.</p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="reveal lift rounded-2xl border border-border bg-white p-6 text-center">
+        <svg class="mx-auto" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M5 16l1.5-5.5A2 2 0 018.4 9h7.2a2 2 0 011.9 1.5L19 16M5 16v3a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-3M5 16h14M7.5 13h9"/></svg>
+        <p class="mt-3 font-medium text-sm">Automobile Showrooms</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-border bg-white p-6 text-center">
+        <svg class="mx-auto" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0112 6.5 5.4 5.4 0 0121.3 12c-2.3 4.4-9.3 9-9.3 9z M9 12h6M12 9v6"/></svg>
+        <p class="mt-3 font-medium text-sm">Healthcare</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-border bg-white p-6 text-center">
+        <svg class="mx-auto" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l9 4.5-9 4.5-9-4.5L12 3zM5 9.8V16c0 1 3 3 7 3s7-2 7-3V9.8"/></svg>
+        <p class="mt-3 font-medium text-sm">Schools &amp; Colleges</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-border bg-white p-6 text-center">
+        <svg class="mx-auto" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M4 21V10l8-6 8 6v11M9 21v-6h6v6"/></svg>
+        <p class="mt-3 font-medium text-sm">Real Estate</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-border bg-white p-6 text-center">
+        <svg class="mx-auto" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9.5L12 3l9 6.5M5 10v10h14V10M9 20v-5h6v5"/></svg>
+        <p class="mt-3 font-medium text-sm">Retail</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-border bg-white p-6 text-center">
+        <svg class="mx-auto" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l4-4 4 3 5-6 5 5M4 20h16"/></svg>
+        <p class="mt-3 font-medium text-sm">Finance</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-border bg-white p-6 text-center">
+        <svg class="mx-auto" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20V10l4-2v2l4-2v2l4-2v12M4 20h16M8 20v-4M12 20v-4M16 20v-4"/></svg>
+        <p class="mt-3 font-medium text-sm">Manufacturing</p>
+      </div>
+      <div class="reveal lift rounded-2xl border border-border bg-white p-6 text-center flex flex-col items-center justify-center">
+        <p class="text-sm font-medium text-primary">+ Your Industry</p>
+        <p class="text-xs text-muted mt-1">Custom-scoped for you</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. HOW WE WORK — genuine ordered process, numbering earned
+  ========================================================== -->
+  <section id="how-we-work" class="bg-secondary text-white">
+    <div class="max-w-content mx-auto px-5 md:px-8 py-20 md:py-28">
+      <div class="max-w-2xl reveal">
+        <p class="font-mono-tag text-xs uppercase text-accent font-semibold">Our process</p>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight mt-3">How We Work</h2>
+        <p class="mt-4 text-white/65 text-lg">A structured delivery path from first conversation to ongoing support.</p>
+      </div>
+
+      <ol class="mt-14 grid md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+        <li class="reveal">
+          <span class="font-display font-mono-tag text-accent text-sm">01</span>
+          <h3 class="font-display font-semibold text-lg mt-2">Requirement Discussion</h3>
+          <p class="mt-2 text-white/60 text-[15px] leading-relaxed">Understanding your business, workflows, and goals in detail.</p>
+        </li>
+        <li class="reveal">
+          <span class="font-display font-mono-tag text-accent text-sm">02</span>
+          <h3 class="font-display font-semibold text-lg mt-2">Solution Design</h3>
+          <p class="mt-2 text-white/60 text-[15px] leading-relaxed">Architecting the right voice agent, chatbot, or automation approach.</p>
+        </li>
+        <li class="reveal">
+          <span class="font-display font-mono-tag text-accent text-sm">03</span>
+          <h3 class="font-display font-semibold text-lg mt-2">Development</h3>
+          <p class="mt-2 text-white/60 text-[15px] leading-relaxed">Building the solution on Google Cloud with your integrations.</p>
+        </li>
+        <li class="reveal">
+          <span class="font-display font-mono-tag text-accent text-sm">04</span>
+          <h3 class="font-display font-semibold text-lg mt-2">Testing</h3>
+          <p class="mt-2 text-white/60 text-[15px] leading-relaxed">Rigorous QA across real conversations and edge cases before go-live.</p>
+        </li>
+        <li class="reveal">
+          <span class="font-display font-mono-tag text-accent text-sm">05</span>
+          <h3 class="font-display font-semibold text-lg mt-2">Deployment</h3>
+          <p class="mt-2 text-white/60 text-[15px] leading-relaxed">Rolling out to production with Cloud Run and Terraform-managed infrastructure.</p>
+        </li>
+        <li class="reveal">
+          <span class="font-display font-mono-tag text-accent text-sm">06</span>
+          <h3 class="font-display font-semibold text-lg mt-2">Monitoring</h3>
+          <p class="mt-2 text-white/60 text-[15px] leading-relaxed">Tracking performance and reliability with Cloud Logging &amp; Monitoring.</p>
+        </li>
+        <li class="reveal">
+          <span class="font-display font-mono-tag text-accent text-sm">07</span>
+          <h3 class="font-display font-semibold text-lg mt-2">Continuous Support</h3>
+          <p class="mt-2 text-white/60 text-[15px] leading-relaxed">A dedicated technical team refining the solution as your business grows.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. TECHNOLOGY STACK
+  ========================================================== -->
+  <section id="tech-stack" class="max-w-content mx-auto px-5 md:px-8 py-20 md:py-28">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono-tag text-xs uppercase text-primary font-semibold">What powers it</p>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight mt-3">Technology Stack</h2>
+      <p class="mt-4 text-muted text-lg">Enterprise-grade, cloud-native infrastructure behind every solution we ship.</p>
+    </div>
+
+    <div class="mt-10 flex flex-wrap gap-3 reveal">
+      <span class="tech-badge font-mono-tag text-sm rounded-lg border border-border px-4 py-2.5">Google Cloud</span>
+      <span class="tech-badge font-mono-tag text-sm rounded-lg border border-border px-4 py-2.5">Vertex AI Gemini</span>
+      <span class="tech-badge font-mono-tag text-sm rounded-lg border border-border px-4 py-2.5">Cloud Run</span>
+      <span class="tech-badge font-mono-tag text-sm rounded-lg border border-border px-4 py-2.5">Terraform</span>
+      <span class="tech-badge font-mono-tag text-sm rounded-lg border border-border px-4 py-2.5">IAM</span>
+      <span class="tech-badge font-mono-tag text-sm rounded-lg border border-border px-4 py-2.5">Cloud Logging</span>
+      <span class="tech-badge font-mono-tag text-sm rounded-lg border border-border px-4 py-2.5">Cloud Monitoring</span>
+      <span class="tech-badge font-mono-tag text-sm rounded-lg border border-border px-4 py-2.5">GitHub</span>
+      <span class="tech-badge font-mono-tag text-sm rounded-lg border border-border px-4 py-2.5">Docker</span>
+      <span class="tech-badge font-mono-tag text-sm rounded-lg border border-border px-4 py-2.5">REST APIs</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. WHY CHOOSE VONTRIQ AI
+  ========================================================== -->
+  <section id="why-us" class="bg-surface border-y border-border">
+    <div class="max-w-content mx-auto px-5 md:px-8 py-20 md:py-28">
+      <div class="max-w-2xl reveal">
+        <p class="font-mono-tag text-xs uppercase text-primary font-semibold">Our commitment</p>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight mt-3">Why Choose VontriQ AI</h2>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
+        <div class="reveal flex gap-4">
+          <svg class="shrink-0 mt-0.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <div>
+            <h3 class="font-display font-semibold">Custom-built AI solutions</h3>
+            <p class="mt-1.5 text-muted text-[15px] leading-relaxed">Engineered around your workflows, not adapted from a generic template.</p>
+          </div>
+        </div>
+        <div class="reveal flex gap-4">
+          <svg class="shrink-0 mt-0.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <div>
+            <h3 class="font-display font-semibold">Enterprise-grade security</h3>
+            <p class="mt-1.5 text-muted text-[15px] leading-relaxed">IAM-based access control and secure-by-default cloud configuration.</p>
+          </div>
+        </div>
+        <div class="reveal flex gap-4">
+          <svg class="shrink-0 mt-0.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <div>
+            <h3 class="font-display font-semibold">Cloud-native architecture</h3>
+            <p class="mt-1.5 text-muted text-[15px] leading-relaxed">Built on Google Cloud from day one for reliability at any scale.</p>
+          </div>
+        </div>
+        <div class="reveal flex gap-4">
+          <svg class="shrink-0 mt-0.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <div>
+            <h3 class="font-display font-semibold">Scalable deployments</h3>
+            <p class="mt-1.5 text-muted text-[15px] leading-relaxed">Infrastructure-as-code with Terraform means growth doesn't mean rework.</p>
+          </div>
+        </div>
+        <div class="reveal flex gap-4">
+          <svg class="shrink-0 mt-0.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <div>
+            <h3 class="font-display font-semibold">Fast implementation</h3>
+            <p class="mt-1.5 text-muted text-[15px] leading-relaxed">A structured delivery process that keeps timelines predictable.</p>
+          </div>
+        </div>
+        <div class="reveal flex gap-4">
+          <svg class="shrink-0 mt-0.5" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          <div>
+            <h3 class="font-display font-semibold">Dedicated technical support</h3>
+            <p class="mt-1.5 text-muted text-[15px] leading-relaxed">A team that stays engaged after launch, not just at handoff.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. FAQ
+  ========================================================== -->
+  <section id="faq" class="max-w-content mx-auto px-5 md:px-8 py-20 md:py-28">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono-tag text-xs uppercase text-primary font-semibold">Questions</p>
+      <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight mt-3">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="mt-10 max-w-3xl divide-y divide-border border-y border-border reveal">
+
+      <div class="py-2">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 py-4 text-left" aria-expanded="false" aria-controls="faq-1">
+          <span class="font-display font-semibold text-base md:text-lg">Do you build custom AI agents or use pre-made templates?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel" id="faq-1"><div><p class="pb-5 text-muted leading-relaxed">Every VontriQ AI solution is custom-built around your specific business requirements, workflows, and systems — we don't sell fixed templates.</p></div></div>
+      </div>
+
+      <div class="py-2">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 py-4 text-left" aria-expanded="false" aria-controls="faq-2">
+          <span class="font-display font-semibold text-base md:text-lg">Which cloud platform do you build on?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel" id="faq-2"><div><p class="pb-5 text-muted leading-relaxed">We build primarily on Google Cloud, using Vertex AI Gemini, Cloud Run, and Terraform for a scalable, cloud-native architecture.</p></div></div>
+      </div>
+
+      <div class="py-2">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 py-4 text-left" aria-expanded="false" aria-controls="faq-3">
+          <span class="font-display font-semibold text-base md:text-lg">Can your AI voice agents integrate with our existing CRM or booking system?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel" id="faq-3"><div><p class="pb-5 text-muted leading-relaxed">Yes. We integrate voice agents and chatbots with your CRM, calendar, or booking tools through REST APIs as part of the solution design.</p></div></div>
+      </div>
+
+      <div class="py-2">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 py-4 text-left" aria-expanded="false" aria-controls="faq-4">
+          <span class="font-display font-semibold text-base md:text-lg">How long does implementation typically take?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel" id="faq-4"><div><p class="pb-5 text-muted leading-relaxed">Timelines depend on scope and integrations required. After the requirement discussion, we share a delivery plan specific to your project.</p></div></div>
+      </div>
+
+      <div class="py-2">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 py-4 text-left" aria-expanded="false" aria-controls="faq-5">
+          <span class="font-display font-semibold text-base md:text-lg">Do you offer support after deployment?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel" id="faq-5"><div><p class="pb-5 text-muted leading-relaxed">Yes. Every engagement includes monitoring and continuous support, with a dedicated technical team available after go-live.</p></div></div>
+      </div>
+
+      <div class="py-2">
+        <button class="faq-toggle w-full flex items-center justify-between gap-4 py-4 text-left" aria-expanded="false" aria-controls="faq-6">
+          <span class="font-display font-semibold text-base md:text-lg">Is our data secure with an AI agent handling customer conversations?</span>
+          <svg class="faq-chevron shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-panel" id="faq-6"><div><p class="pb-5 text-muted leading-relaxed">Yes. We follow enterprise-grade security practices, including IAM-based access control, on every deployment.</p></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. CONTACT
+  ========================================================== -->
+  <section id="contact" class="bg-secondary text-white">
+    <div class="max-w-content mx-auto px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-2 gap-14">
+
+      <div class="reveal">
+        <p class="font-mono-tag text-xs uppercase text-accent font-semibold">Get in touch</p>
+        <h2 class="font-display text-3xl md:text-4xl font-semibold tracking-tight mt-3">Book a Free Consultation</h2>
+        <p class="mt-4 text-white/65 text-lg leading-relaxed max-w-md">
+          Tell us about your business and we'll walk you through how a custom AI voice agent, chatbot, or automation could fit your workflow — no pressure, no pricing talk, just a conversation.
+        </p>
+
+        <ul class="mt-10 space-y-5">
+          <li class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg>
+            </span>
+            <a href="mailto:hello@vontriq.ai" class="hover:text-accent transition-colors">hello@vontriq.ai</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6A19.8 19.8 0 012.2 4.2 2 2 0 014.2 2h3a2 2 0 012 1.7c.1 1 .3 2 .7 2.9a2 2 0 01-.4 2.1L8.1 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.4 1.9.6 2.9.7a2 2 0 011.7 2.1z"/></svg>
+            </span>
+            <a href="tel:+910000000000" class="hover:text-accent transition-colors">+91 00000 00000</a>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.5 8.5 0 01-12.4 7.6L4 20l1-4.4A8.5 8.5 0 1121 11.5z"/></svg>
+            </span>
+            <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Chat on WhatsApp</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Consultation request form (static demo — wire up to backend as needed) -->
+      <form id="contact-form" class="reveal bg-white text-secondary rounded-2xl p-7 md:p-8 space-y-5" novalidate>
+        <div>
+          <label for="name" class="block text-sm font-medium mb-1.5">Full name</label>
+          <input id="name" name="name" type="text" required autocomplete="name"
+                 class="w-full rounded-lg border border-border px-4 py-2.5 text-[15px] focus:border-primary" placeholder="Your name" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="email" class="block text-sm font-medium mb-1.5">Work email</label>
+            <input id="email" name="email" type="email" required autocomplete="email"
+                   class="w-full rounded-lg border border-border px-4 py-2.5 text-[15px] focus:border-primary" placeholder="you@company.com" />
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium mb-1.5">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel"
+                   class="w-full rounded-lg border border-border px-4 py-2.5 text-[15px] focus:border-primary" placeholder="+91 00000 00000" />
+          </div>
+        </div>
+        <div>
+          <label for="message" class="block text-sm font-medium mb-1.5">What are you looking to automate?</label>
+          <textarea id="message" name="message" rows="4"
+                    class="w-full rounded-lg border border-border px-4 py-2.5 text-[15px] focus:border-primary" placeholder="Tell us briefly about your business and goals"></textarea>
+        </div>
+        <button type="submit" class="w-full rounded-lg bg-primary text-white font-semibold py-3 hover:bg-primary-dark transition-colors">
+          Request a Demo
+        </button>
+        <p id="form-status" class="text-sm text-muted" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================================================
+     FOOTER
+========================================================== -->
+<footer class="bg-white border-t border-border">
+  <div class="max-w-content mx-auto px-5 md:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+    <a href="#top" class="flex items-center gap-2.5">
+      <svg width="26" height="26" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M8 34 L14 34 L17 24 L21 42 L25 18 L29 40 L33 30 L37 34 L44 34" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M40 20a12 12 0 1 0 -3 15l6 4 -1.6-6.6A12 12 0 0 0 40 20Z" fill="none" stroke="#0F172A" stroke-width="3.2"/>
+      </svg>
+      <span class="font-display font-semibold">VontriQ<span class="text-accent"> AI</span></span>
+    </a>
+    <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
+      <li><a href="#services" class="hover:text-primary">Services</a></li>
+      <li><a href="#industries" class="hover:text-primary">Industries</a></li>
+      <li><a href="#how-we-work" class="hover:text-primary">How We Work</a></li>
+      <li><a href="#tech-stack" class="hover:text-primary">Technology</a></li>
+      <li><a href="#faq" class="hover:text-primary">FAQ</a></li>
+      <li><a href="#contact" class="hover:text-primary">Contact</a></li>
+    </ul>
+    <p class="text-sm text-muted">&copy; <span id="year"></span> VontriQ AI. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- =========================================================
+     JAVASCRIPT — mobile menu, FAQ accordion, scroll reveal
+========================================================== -->
+<script>
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---- Mobile menu toggle ----
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    menuBtn.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+    iconOpen.classList.toggle('hidden', !isOpen);
+    iconClose.classList.toggle('hidden', isOpen);
+    if (!isOpen) {
+      mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+      mobileMenu.style.opacity = '1';
+    } else {
+      mobileMenu.style.maxHeight = '0px';
+      mobileMenu.style.opacity = '0';
+    }
+  });
+
+  // Close mobile menu after tapping a link
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Open menu');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      mobileMenu.style.maxHeight = '0px';
+      mobileMenu.style.opacity = '0';
+    });
+  });
+
+  // ---- FAQ accordion (single-open, accessible) ----
+  document.querySelectorAll('.faq-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      // Close all others
+      document.querySelectorAll('.faq-toggle').forEach(other => other.setAttribute('aria-expanded', 'false'));
+      btn.setAttribute('aria-expanded', String(!expanded));
+    });
+  });
+
+  // ---- Scroll reveal via IntersectionObserver ----
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // ---- Contact form (client-side demo handling) ----
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      status.textContent = 'Please fill in your name and a valid email address.';
+      status.classList.add('text-red-600');
+      return;
+    }
+    status.classList.remove('text-red-600');
+    status.textContent = 'Thanks — we\'ll reach out shortly to schedule your consultation.';
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
